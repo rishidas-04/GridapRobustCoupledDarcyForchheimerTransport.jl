@@ -1,5 +1,3 @@
-# Appendix : Darcy--Forchheimer preconditioners
-
 
 module LinearisedDarcyForchheimerPreconditionerTests
   using PertubedSaddlePointPreconditioners

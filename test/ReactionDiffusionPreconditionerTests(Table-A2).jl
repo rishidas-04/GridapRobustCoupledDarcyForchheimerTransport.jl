@@ -1,5 +1,3 @@
-# Baerland B1 type preconditioner for reaction-diffusion equation
-
 
 
 module ReactionDiffusionPreconditionerTests

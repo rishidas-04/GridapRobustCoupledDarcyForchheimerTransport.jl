@@ -2,7 +2,7 @@
 
 
 module LinearisedDarcyForchheimerPreconditionerTests
-  using GridapRobustDarcyForchheimer
+  using PertubedSaddlePointPreconditioners
   using Gridap
   import Gridap: ∇
   using Gridap.Algebra
@@ -165,9 +165,10 @@ module LinearisedDarcyForchheimerPreconditionerTests
     r=3.0
       for κ in (1e-10, 1e-5, 1)
         for FF in (1e-10, 1, 1e5)
+      
           println("\n--- Running for nk=$nk, r=$r, kappa=$κ, FF=$FF ---")
 
-          oper,riesz,evals = assemble_linearised_darcy_forchheimer_and_precond(model, u_ex, p_ex, g_ex; k=0, κ=κ, FF=FF, r=r, prec_variant=:B2)
+          oper,riesz,evals = assemble_linearised_darcy_forchheimer_and_precond(model, u_ex, p_ex, g_ex; k=0, κ=κ, FF=FF, r=r, prec_variant=:B1)
           
           A = oper.op.matrix
           b = oper.op.vector
@@ -178,8 +179,8 @@ module LinearisedDarcyForchheimerPreconditionerTests
           push!(table,(r=r,κ=κ,FF=FF,nk=nk,niter=hist.niter,cond_num=maximum(broadcast(abs,evals))/minimum(broadcast(abs,evals))))
       
         end
-      # end
-    end  
+      end
+    # end  
 
   end
 

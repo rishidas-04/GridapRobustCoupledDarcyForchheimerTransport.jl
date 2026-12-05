@@ -2,7 +2,7 @@
 
 
 
-module AdvectionRecationDifusionPreconditionerTests
+module ReactionDiffusionPreconditionerTests
   using GridapRobustDarcyForchheimer
   using Gridap
   import Gridap: ∇
@@ -20,7 +20,7 @@ module AdvectionRecationDifusionPreconditionerTests
 ϕ_ex(x) = cos(2π*x[1])*cos(2π*x[2])
 u_ex(x)  = VectorValue(0.01*cos(π*x[1])*sin(π*x[2]),
                       -0.01*sin(π*x[1])*cos(π*x[2]))
-  # u_ex(x)  = VectorValue(1e-06,-1e-06) # almost zero velocity to test the preconditioner in the diffusion-dominated regime
+# u_ex(x)  = VectorValue(1e-06,-1e-06) # almost zero velocity to test the preconditioner in the diffusion-dominated regime
 
   function normu(v)
     (v⋅v>0)*(sqrt(v⋅v))^(r-2)

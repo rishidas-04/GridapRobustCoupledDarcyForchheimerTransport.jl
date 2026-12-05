@@ -1,11 +1,4 @@
-# Baerland preconditioners for advection-reaction-diffusion equation
 
-# We take
-
-# alpha^{-1} A B^* + alpha^{-1}D
-# B 0 - ρ0 C
-
-# A is (zeta,tau), B is (div tau, phi), D is (u.tau,phi)
 module AdvectionReactionDiffusionPreconditionerTests
 
 using Gridap
@@ -25,8 +18,8 @@ function normu(v)
 
 ϕ_ex(x) = cos(2π*x[1])*cos(2π*x[2]) + exp(π*x[1]*x[2])
 
-u_ex(x)  = VectorValue((1e-1)*sqrt(2)*cos(π*x[1])*sin(π*x[2]),
-                       -(1e-1)*sqrt(2)*sin(π*x[1])*cos(π*x[2]))
+u_ex(x)  = VectorValue((1e-5)*sqrt(2)*cos(π*x[1])*sin(π*x[2]),
+                       -(1e-5)*sqrt(2)*sin(π*x[1])*cos(π*x[2]))
 
 # u_ex(x) = VectorValue(1e-0,-1e-0) # almost zero velocity to test the preconditioner in the diffusion-dominated regime
 ############ Generating meshes #######################################
@@ -240,8 +233,6 @@ for nk in (2,3,4)
 model = generate_model2d(nk)
 setup_model_labels_unit_square!(model)
  for α in (1e-9,1e-6,1e-3, 1)
-#   α = 1e-04
-# ρ0 = 1e-9
  for ρ0 in (1e-8,1e-4,1)
 println("\n--- Running for nk=$nk, α=$α, ρ0=$ρ0---")
 
@@ -251,7 +242,7 @@ A = oper.op.matrix
 b = oper.op.vector
 x0 = 0.001*zeros(num_free_dofs(oper.trial))
 # x, hist = minres(A, b, M = riesz, itmax=1000, atol=1e-8, rtol=1e-8, verbose=0)
- x, hist = gmres(A, b, M = riesz, itmax=1000, atol=1e-8, rtol=1e-8, verbose=0)
+ x, hist = gmres(A, b, M = riesz, itmax=2000, atol=1e-8, rtol=1e-8, verbose=0)
 @printf("GMRES converged in %d iterations\n", hist.niter)
 @printf("condition number of the preconditioned system: %1.3e\n", maximum(broadcast(abs, evals))/minimum(broadcast(abs, evals)))
 cond = maximum(abs.(evals)) / minimum(abs.(evals))
